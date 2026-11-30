@@ -28,6 +28,8 @@ namespace PRG_MAUI_Car_Register.ViewModel
 
                     Vehicle vehicle = new Truck(RegistrationNumber, Manufacturer, Model, parsedYear, parsedLoadCapacity);
 
+                    await Shell.Current.DisplayAlert("Ny lastbil inlagd!", $"Du har lagt till en ny lastbil. \n\n{vehicle.GetDescription()}", "OK");
+
                     MainPageViewModel.Instance.VehicleList.Add(vehicle);
 
                     ClearTextFields();
