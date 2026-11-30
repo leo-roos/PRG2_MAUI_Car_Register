@@ -12,7 +12,21 @@ namespace PRG_MAUI_Car_Register.ViewModel
         public static LoginViewModel Instance => _instance ??= new LoginViewModel();
 
         public List<User> Users = new List<User>();
-        public User? ActiveUser;
+        private User? activeUser;
+        public User? ActiveUser { 
+            get
+            {
+                return activeUser;
+            }
+            set
+            {
+                if (activeUser != value)
+                {
+                    activeUser = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
         public ICommand LoginCommand { get; }
 
         public LoginViewModel()

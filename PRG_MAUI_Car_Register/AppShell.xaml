@@ -49,7 +49,7 @@
     <ShellContent
          Title="Bilregistrering"
          ContentTemplate="{DataTemplate local:RegisterNewCarPage}"
-         Route="RegisterNewCarPage" />
+         Route="RegisterNewCarPage" FlyoutItemIsVisible="False" />
 
 
     <ShellContent
@@ -59,7 +59,7 @@
     <ShellContent
          Title="Lastbils-registrering"
          ContentTemplate="{DataTemplate local:RegisterNewTruckPage}"
-         Route="RegisterNewTruckPage" />
+         Route="RegisterNewTruckPage" FlyoutItemIsVisible="False" />
 
     <ShellContent
          Title="Motorcyklar"
@@ -68,5 +68,5 @@
     <ShellContent
          Title="Motorcykel-registrering"
          ContentTemplate="{DataTemplate local:RegisterNewMotorCyclePage}"
-         Route="RegisterNewMotorCyclePage" />
+         Route="RegisterNewMotorCyclePage" FlyoutItemIsVisible="False" />
 </Shell>
