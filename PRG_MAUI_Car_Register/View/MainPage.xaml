@@ -4,13 +4,13 @@
              x:Class="PRG_MAUI_Car_Register.View.MainPage">
 
     <ScrollView>
-        <Grid Padding="20" RowDefinitions="Auto, Auto, Auto, Auto" RowSpacing="10">
-            <Label Grid.Row="0" Text="Välkommen till Biluthyrningens App!" Style="{StaticResource SubHeadline}" />
+        <Grid Padding="20" RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="10">
+            <Image Grid.Row="0" Source="car.jpg" Aspect="AspectFit" HeightRequest="150" Margin="0,0,0,20"/>
+            <Label Grid.Row="1" Text="Välkommen till Biluthyrningens App!" Style="{StaticResource SubHeadline}" />
+            <Label Grid.Row="2" Text="Vårat företag 'biluthyrning' hanterar registrering av bilar som vi hyr ut i denna app. Här kan du se användbar information om fordon och om har ett behörigt konto så kan du dessutom lägga till fordon. Börja genom att trycka på en av knapparna!" />
 
-            <Image Grid.Row="1" Source="car.jpg" Aspect="AspectFit" HeightRequest="150" Margin="0,0,0,20"/>
-
-            <Label Grid.Row="2" Text="Vill du registrera ett fordon?" FontAttributes="Bold" />
-            <Grid Grid.Row="3" ColumnDefinitions="*, *, *" ColumnSpacing="10">
+            <Label Grid.Row="3" Text="Vill du registrera ett fordon?" Margin="0, 10, 0, 0" FontAttributes="Bold" />
+            <Grid Grid.Row="4" ColumnDefinitions="*, *, *" ColumnSpacing="10">
                 <Button Text="Alla" Command="{Binding ViewFilterCommand}" CommandParameter="all" />
                 <Button Grid.Column="0" Text="Bil" Command="{Binding ViewFilterCommand}" CommandParameter="car" />
                 <Button Grid.Column="1" Text="Lastbil" Command="{Binding ViewFilterCommand}" CommandParameter="truck" />
