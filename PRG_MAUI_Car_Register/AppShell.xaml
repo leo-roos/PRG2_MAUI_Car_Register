@@ -47,7 +47,7 @@
          ContentTemplate="{DataTemplate local:CarsPage}"
          Route="CarsPage" />
     <ShellContent
-         Title="Bilregistrering"
+         Title="Bil-registrering"
          ContentTemplate="{DataTemplate local:RegisterNewCarPage}"
          Route="RegisterNewCarPage" FlyoutItemIsVisible="{Binding IsUserStaff}" />
 

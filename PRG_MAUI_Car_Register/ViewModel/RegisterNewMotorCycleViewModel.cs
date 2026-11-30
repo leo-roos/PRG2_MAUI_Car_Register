@@ -129,9 +129,9 @@ namespace PRG_MAUI_Car_Register.ViewModel
             }
             set
             {
-                if (cylinderVolume  != value)
+                if (cylinderVolume != value)
                 {
-                    cylinderVolume  = value;
+                    cylinderVolume = value;
                     OnPropertyChanged();
                 }
             }

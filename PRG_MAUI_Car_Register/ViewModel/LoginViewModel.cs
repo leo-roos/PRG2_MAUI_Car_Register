@@ -29,7 +29,8 @@ namespace PRG_MAUI_Car_Register.ViewModel
 
         public List<User> Users = new List<User>();
         private User? activeUser;
-        public User? ActiveUser { 
+        public User? ActiveUser
+        {
             get
             {
                 return activeUser;
@@ -85,9 +86,10 @@ namespace PRG_MAUI_Car_Register.ViewModel
 
             flyoutBehavior = FlyoutBehavior.Disabled;
 
-            LoginCommand = new Command(() => {
+            LoginCommand = new Command(() =>
+            {
                 User? user = Users.Find(user => user.UserName == UserName);
-                if(user == null || !user.Login(UserName, Password))
+                if (user == null || !user.Login(UserName, Password))
                 {
                     Shell.Current.DisplayAlert("Fel", "Du har angett ett användarnamn som ej finns eller fel lösenord. Försök igen.", "Ok");
                     return;
@@ -102,7 +104,8 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 if (user.IsStaff == true)
                 {
                     userLabel = "personal";
-                } else if (user.IsCustomer == true)
+                }
+                else if (user.IsCustomer == true)
                 {
                     userLabel = "en kund";
                 }
@@ -119,7 +122,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
             }
             set
             {
-                if(userName != value)
+                if (userName != value)
                 {
                     userName = value;
                     OnPropertyChanged();
