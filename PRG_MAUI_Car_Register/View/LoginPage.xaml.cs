@@ -4,12 +4,10 @@ namespace PRG_MAUI_Car_Register.View;
 
 public partial class LoginPage : ContentPage
 {
-    LoginViewModel loginViewModel;
-	public LoginPage()
+    public LoginPage()
     {
-		InitializeComponent();
+        InitializeComponent();
 
-        loginViewModel = LoginViewModel.Instance;
-        BindingContext = loginViewModel;
+        BindingContext = LoginViewModel.Instance;
     }
 }

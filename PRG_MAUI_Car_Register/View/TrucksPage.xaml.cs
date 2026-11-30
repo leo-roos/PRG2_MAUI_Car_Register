@@ -5,12 +5,12 @@ namespace PRG_MAUI_Car_Register.View;
 public partial class TrucksPage : ContentPage
 {
     TrucksViewModel trucksViewModel;
-	public TrucksPage()
+    public TrucksPage()
     {
-		InitializeComponent();
+        InitializeComponent();
         trucksViewModel = new TrucksViewModel();
         BindingContext = trucksViewModel;
-	}
+    }
 
     protected override void OnAppearing()
     {

@@ -5,12 +5,12 @@ namespace PRG_MAUI_Car_Register.View;
 public partial class MotorCyclesPage : ContentPage
 {
     MotorCyclesViewModel MotorCyclesViewModel;
-	public MotorCyclesPage()
+    public MotorCyclesPage()
     {
-		InitializeComponent();
+        InitializeComponent();
         MotorCyclesViewModel = new MotorCyclesViewModel();
         BindingContext = MotorCyclesViewModel;
-	}
+    }
 
     protected override void OnAppearing()
     {

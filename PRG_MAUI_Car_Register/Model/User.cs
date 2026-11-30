@@ -9,14 +9,15 @@
         public bool IsStaff = false;
         public bool IsCustomer = false;
 
-        public User(string userName, string password) {
+        public User(string userName, string password)
+        {
             UserName = userName;
             Password = password;
         }
 
         public bool Login(string userName, string password)
         {
-            if(userName == UserName && password == Password)
+            if (userName == UserName && password == Password)
             {
                 LoggedIn = true;
                 return true;

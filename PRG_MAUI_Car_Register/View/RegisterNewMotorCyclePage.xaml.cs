@@ -3,9 +3,9 @@ namespace PRG_MAUI_Car_Register.View;
 
 public partial class RegisterNewMotorCyclePage : ContentPage
 {
-	public RegisterNewMotorCyclePage()
-	{
-		InitializeComponent();
-		BindingContext = new RegisterNewMotorCycleViewModel();
-	}
+    public RegisterNewMotorCyclePage()
+    {
+        InitializeComponent();
+        BindingContext = new RegisterNewMotorCycleViewModel();
+    }
 }

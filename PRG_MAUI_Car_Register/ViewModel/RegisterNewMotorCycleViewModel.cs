@@ -28,6 +28,8 @@ namespace PRG_MAUI_Car_Register.ViewModel
 
                     Vehicle vehicle = new MC(RegistrationNumber, Manufacturer, Model, parsedYear, parsedCylinderVolume);
 
+                    await Shell.Current.DisplayAlert("Ny motorcykel inlagd!", $"Du har lagt till en ny motorcykel. \n\n{vehicle.GetDescription()}", "OK");
+
                     MainPageViewModel.Instance.VehicleList.Add(vehicle);
 
                     ClearTextFields();
@@ -129,9 +131,9 @@ namespace PRG_MAUI_Car_Register.ViewModel
             }
             set
             {
-                if (cylinderVolume  != value)
+                if (cylinderVolume != value)
                 {
-                    cylinderVolume  = value;
+                    cylinderVolume = value;
                     OnPropertyChanged();
                 }
             }

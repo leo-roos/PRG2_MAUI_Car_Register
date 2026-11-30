@@ -31,7 +31,8 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 if (!loginViewModel.ActiveUser?.IsStaff ?? false)
                 {
                     await Shell.Current.DisplayAlert("Inlogging", "Du är inte en behörig användare och kan inte komma åt denna sida.", "OK");
-                } else
+                }
+                else
                 {
                     await Shell.Current.GoToAsync("//RegisterNewCarPage");
                 }
