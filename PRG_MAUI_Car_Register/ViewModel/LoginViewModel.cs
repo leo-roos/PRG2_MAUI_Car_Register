@@ -10,6 +10,22 @@ namespace PRG_MAUI_Car_Register.ViewModel
     {
         private static LoginViewModel _instance;
         public static LoginViewModel Instance => _instance ??= new LoginViewModel();
+        private FlyoutBehavior _flyoutBehavior = FlyoutBehavior.Disabled;
+        public FlyoutBehavior flyoutBehavior
+        {
+            get
+            {
+                return _flyoutBehavior;
+            }
+            set
+            {
+                if (_flyoutBehavior != value)
+                {
+                    _flyoutBehavior = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public List<User> Users = new List<User>();
         private User? activeUser;
@@ -27,12 +43,47 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 }
             }
         }
+        private bool isUserStaff = false;
+        public bool IsUserStaff
+        {
+            get
+            {
+                return isUserStaff;
+            }
+            set
+            {
+                if (isUserStaff != value)
+                {
+                    isUserStaff = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        private bool isUserCustomer = false;
+        public bool IsUserCustomer
+        {
+            get
+            {
+                return isUserCustomer;
+            }
+            set
+            {
+                if (isUserCustomer != value)
+                {
+                    isUserCustomer = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public ICommand LoginCommand { get; }
 
         public LoginViewModel()
         {
             Users.Add(new Staff("admin", "123"));
             Users.Add(new Customer("customer", "123"));
+
+            flyoutBehavior = FlyoutBehavior.Disabled;
 
             LoginCommand = new Command(() => {
                 User? user = Users.Find(user => user.UserName == UserName);
@@ -42,9 +93,12 @@ namespace PRG_MAUI_Car_Register.ViewModel
                     return;
                 }
                 ActiveUser = user;
+                flyoutBehavior = FlyoutBehavior.Flyout;
                 Shell.Current.GoToAsync("//MainPage");
 
                 string userLabel = "en användare";
+                IsUserStaff = ActiveUser.IsStaff;
+                IsUserCustomer = ActiveUser.IsCustomer;
                 if (user.IsStaff == true)
                 {
                     userLabel = "personal";
