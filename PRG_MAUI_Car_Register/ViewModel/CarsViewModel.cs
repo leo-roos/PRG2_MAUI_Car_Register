@@ -13,6 +13,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
         public ICommand RegisterNewVehicleCommand { get; }
         public ICommand ChooseVehicleCommand { get; }
 
+        LoginViewModel loginViewModel = LoginViewModel.Instance;
         public CarsViewModel()
         {
             SetFilter();
@@ -27,7 +28,13 @@ namespace PRG_MAUI_Car_Register.ViewModel
             });
             RegisterNewVehicleCommand = new Command(async () =>
             {
-                await Shell.Current.GoToAsync("//RegisterNewCarPage");
+                if (!loginViewModel.ActiveUser?.IsStaff ?? false)
+                {
+                    await Shell.Current.DisplayAlert("Inlogging", "Du är inte en behörig användare och kan inte komma åt denna sida.", "OK");
+                } else
+                {
+                    await Shell.Current.GoToAsync("//RegisterNewCarPage");
+                }
             });
             ChooseVehicleCommand = new Command(() =>
             {
