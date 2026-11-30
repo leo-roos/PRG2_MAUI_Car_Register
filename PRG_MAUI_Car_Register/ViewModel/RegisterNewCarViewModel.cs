@@ -26,7 +26,25 @@ namespace PRG_MAUI_Car_Register.ViewModel
                         throw new ArgumentException("Dörrar måste anges i enbart siffror.");
                     }
 
-                    Vehicle vehicle = new Car(RegistrationNumber, Manufacturer, Model, parsedYear, parsedDoors);
+                    Vehicle vehicle;
+
+                    switch (Manufacturer.ToLower().Replace(" ", "-"), Model.ToLower().Replace(" ", "-"))
+                    {
+                        case ("volvo", "ex40"):
+                            vehicle = new VolvoEX40(RegistrationNumber, parsedYear, parsedDoors);
+                            break;
+                        case ("fiat", "500"):
+                            vehicle = new Fiat500(RegistrationNumber, parsedYear, parsedDoors);
+                            break;
+                        case ("bmw", "m5-sedan"):
+                            vehicle = new BMWM5Sedan(RegistrationNumber, parsedYear, parsedDoors);
+                            break;
+                        case ("fiat", "m5-touring"):
+                            vehicle = new BMWM5Touring(RegistrationNumber, parsedYear, parsedDoors);
+                            break;
+                        default:
+                            throw new ArgumentException("Ingen giltig bil modell har angetts.");
+                    }
 
                     await Shell.Current.DisplayAlert("Ny bil inlagd!", $"Du har lagt till en ny bil. \n\n{vehicle.GetDescription()}", "OK");
 
