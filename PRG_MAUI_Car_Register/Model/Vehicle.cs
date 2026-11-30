@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Diagnostics;
+using System.Text.RegularExpressions;
 
 namespace PRG_MAUI_Car_Register.Model
 {
@@ -14,6 +15,12 @@ namespace PRG_MAUI_Car_Register.Model
             RegistrationNumber = registrationNumber;
             Manufacturer = manufacturer;
             Model = model;
+            YearModel = yearModel;
+        }
+
+        protected Vehicle(string registrationNumber, int yearModel)
+        {
+            RegistrationNumber = registrationNumber;
             YearModel = yearModel;
         }
 
@@ -96,10 +103,10 @@ namespace PRG_MAUI_Car_Register.Model
                 {
                     throw new ArgumentException("En bil modell måste bestå av bokstäver, det kan inte vara tomt.");
                 }
-
+                Debug.WriteLine(value);
                 foreach (char c in value)
                 {
-                    if (!char.IsLetterOrDigit(c) && c != ' ' && c != '-')
+                    if (!char.IsLetterOrDigit(c) && c != ' ' && c != '-' && c != '(' && c != ')')
                     {
                         throw new ArgumentException("Modell får endast innehålla bokstäver, siffror, mellanslag och bindestreck.");
                     }

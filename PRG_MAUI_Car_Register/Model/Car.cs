@@ -1,9 +1,9 @@
 ﻿namespace PRG_MAUI_Car_Register.Model
 {
-    internal class Car : Vehicle
+    abstract class Car : Vehicle
     {
         private int doors;
-        public Car(string registrationNumber, string manufacturer, string model, int yearModel, int doors) : base(registrationNumber, manufacturer, model, yearModel)
+        public Car(string registrationNumber, int yearModel, int doors) : base(registrationNumber, yearModel)
         {
             Doors = doors;
         }

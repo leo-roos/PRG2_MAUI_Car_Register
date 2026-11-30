@@ -16,20 +16,20 @@ namespace PRG_MAUI_Car_Register.ViewModel
         public MainPageViewModel()
         {
             VehicleList = new ObservableCollection<Vehicle>();
-            VehicleList.Add(new Car("ABC123", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC124", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC125", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC126", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC127", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC128", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC129", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC120", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC133", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC134", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC135", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC136", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC137", "BMW", "M5", 2026, 4));
-            VehicleList.Add(new Car("ABC138", "BMW", "M5", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC123", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC124", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC125", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC126", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC127", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC128", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC129", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC120", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC133", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC134", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC135", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC136", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC137", 2026, 4));
+            VehicleList.Add(new BMWM5Sedan("ABC138", 2026, 4));
             VehicleList.Add(new Truck("ABC139", "Volvo", "FH 500", 2026, 15000));
             VehicleList.Add(new Truck("ABC130", "Volvo", "FH 500", 2026, 15000));
             VehicleList.Add(new MC("ABC141", "Yamaha", "MT-07", 2026, 700));
